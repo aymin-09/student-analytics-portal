@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Performance Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-body">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <h3>Codiora Analytics</h3>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="#" id="navDashboard" class="active">📊 Dashboard</a>
+            <a href="#" id="navStudents">👨‍🎓 Students</a>
+            <a href="#" id="navAnalytics">📈 Analytics</a>
+            <a href="login.html" class="logout-btn">🚪 Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <h1 id="pageTitle">Student Performance Analytics Portal</h1>
+        </header>
+
+        <div id="dashboardSection" class="portal-section">
+            <section class="metrics-grid">
+                <div class="card">
+                    <h3>Total Students</h3>
+                    <p class="card-value" id="totalStudents">0</p>
+                </div>
+                <div class="card">
+                    <h3>Average Score</h3>
+                    <p class="card-value" id="avgScore">0%</p>
+                </div>
+                <div class="card">
+                    <h3>Average Attendance</h3>
+                    <p class="card-value" id="avgAttendance">0%</p>
+                </div>
+            </section>
+
+            <section class="controls-section" style="margin-top: 2rem;">
+                <input type="text" id="searchInput" placeholder="Search students by name...">
+                <select id="statusFilter">
+                    <option value="all">All Statuses</option>
+                    <option value="Passed">Passed</option>
+                    <option value="Failed">Failed</option>
+                </select>
+            </section>
+
+            <section class="table-container" style="margin-top: 1.5rem;">
+                <table class="student-table" id="studentTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Grade</th>
+                            <th>Attendance</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        </tbody>
+                </table>
+            </section>
+        </div>
+
+        <div id="studentsSection" class="portal-section" style="display: none;">
+            <div class="card">
+                <h2>👨‍🎓 Student Management</h2>
+                <p style="margin: 1rem 0; color: #64748b;">Enrolled students ki list manage karein aur naye students portal me register karein.</p>
+                <button class="btn-primary" id="openModalBtn" style="max-width: 200px;">+ Add New Student</button>
+            </div>
+        </div>
+
+        <div id="analyticsSection" class="portal-section" style="display: none;">
+            <div class="card">
+                <h2>📈 Performance Analytics</h2>
+                <p style="margin: 1rem 0 1.5rem 0; color: #64748b;"></p>
+                
+                <div class="chart-container" style="position: relative; height:350px; width:100%">
+                    <canvas id="analyticsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="studentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Student</h3>
+                <span class="close-modal" id="closeModalBtn">&times;</span>
+            </div>
+            <form id="addStudentForm">
+                <div class="form-group">
+                    <label for="studentName">Student Full Name</label>
+                    <input type="text" id="studentName" placeholder="e.g., Ali Khan" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentGrade">Grade/Score (%)</label>
+                    <input type="number" id="studentGrade" min="0" max="100" placeholder="e.g., 85" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentAttendance">Attendance (%)</label>
+                    <input type="number" id="studentAttendance" min="0" max="100" placeholder="e.g., 90" required>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn-primary">Save Student</button>
+                    <button type="button" class="btn-secondary" id="cancelModalBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
